@@ -1,0 +1,14 @@
+// Cloudflare Worker config: serves this folder as a static site (no build step).
+// The "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "name": "xom-game",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    // /privacy -> /privacy/ -> privacy/index.html
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs show 404.html (with a real 404 status, which AdMob's crawler expects)
+    "not_found_handling": "404-page"
+  }
+}
