@@ -34,7 +34,7 @@ assets/img/           icon app, favicon, ảnh chia sẻ (og-image.jpg), games/ 
 ## Xem thử trên máy
 
 ```bash
-cd landing-page-supper-game
+cd xom-game
 python3 -m http.server 8000
 # mở http://localhost:8000
 ```
@@ -43,9 +43,9 @@ python3 -m http.server 8000
 
 1. **Email liên hệ**: đã điền `huynhtony08@gmail.com` (chân trang, trang Quyền riêng tư, trang Hỗ trợ). Muốn đổi email khác thì thay chuỗi này ở mọi file `.html`.
 
-2. **Host trên Cloudflare (Workers)**: repo có `wrangler.jsonc` (phục vụ cả thư mục như trang tĩnh, không cần build) và `.assetsignore` (những file không đưa lên web: README, cấu hình…). Trong Cloudflare, Worker `landing-page-supper-game` phải **nối với repo GitHub này** (Settings › Build › Git repository), build command để trống, deploy command `npx wrangler deploy`. Mỗi lần push lên nhánh `master` là trang tự cập nhật.
+2. **Host trên Cloudflare (Workers)**: repo có `wrangler.jsonc` (phục vụ cả thư mục như trang tĩnh, không cần build) và `.assetsignore` (những file không đưa lên web: README, cấu hình…). Trong Cloudflare, Worker `xom-game` phải **nối với repo GitHub này** (Settings › Build › Git repository), build command để trống, deploy command `npx wrangler deploy`. Mỗi lần push lên nhánh `main` là trang tự cập nhật.
    - Tên trong `wrangler.jsonc` (`"name"`) phải trùng tên Worker. Đổi tên Worker thì sửa cả ở đây.
-   - Địa chỉ: `https://landing-page-supper-game.minhhuynh.workers.dev` (+ `/privacy/`, `/support/`). Gắn tên miền riêng sau ở Settings › Domains & Routes.
+   - Địa chỉ: `https://xom-game.minhhuynh.workers.dev` (+ `/privacy/`, `/support/`). Gắn tên miền riêng sau ở Settings › Domains & Routes.
    - Trang nằm ở gốc tên miền, nên `404.html` dùng đường dẫn tuyệt đối (`/assets/...`); các trang khác dùng đường dẫn tương đối.
 
 3. **app-ads.txt**: AdMob đọc file ở gốc tên miền của Marketing URL trên App Store, tức `https://<địa chỉ trang>/app-ads.txt`. Host ở gốc tên miền như trên là đọc được. Sau khi điền Marketing URL, đợi khoảng 24 giờ rồi xem trạng thái app-ads.txt trong AdMob.
